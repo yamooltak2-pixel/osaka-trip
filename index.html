@@ -3739,7 +3739,7 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
      핀 좌표는 구글 지도에서 확인한 값입니다. 지도 라이브러리는 처음 필요할 때만
      불러오고, 인터넷이 없으면 목록과 구글 지도 링크로 대신합니다. */
   var MAP_PLACES = [
-    { id: 'hotel', cat: 'base', pin: 'hotel', strong: true, emoji: '🏨', short: '호텔', name: '호텔 몬토레 라 스루 오사카',
+    { id: 'hotel', cat: 'base', pin: 'hotel', strong: true, dir: 'right', emoji: '🏨', short: '호텔', name: '호텔 몬토레 라 스루 오사카',
       role: '숙소 · 12/15~18 (3박)', lat: 34.6938858, lng: 135.5325623,
       gmap: 'https://maps.google.com/?cid=1227554916086652441' },
     { id: 'kix', cat: 'base', pin: 'kix', strong: true, emoji: '✈️', short: '공항', name: '간사이국제공항 제1터미널',
@@ -3979,9 +3979,17 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
           if (p.strong) {
             markers[p.id].unbindTooltip();
             if (on && cat !== 'all') {
-              markers[p.id].bindTooltip(p.short, { permanent: true, direction: 'top', offset: [0, -20], className: 'map-pin-label' });
+              var dir = p.dir || 'top';
+              markers[p.id].bindTooltip(p.short, {
+                permanent: true, direction: dir,
+                offset: dir === 'right' ? [22, 0] : dir === 'left' ? [-22, 0] : [0, -20],
+                className: 'map-pin-label'
+              });
             }
           }
+          /* 핀을 다시 붙이면 읽어주는 이름이 지워지므로 매번 다시 붙입니다. */
+          var el = markers[p.id].getElement();
+          if (el) el.setAttribute('aria-label', p.name + ' · ' + p.role);
         });
         fitVisible();
         Array.prototype.forEach.call(document.querySelectorAll('[data-map-cat]'), function (b) {
@@ -3994,8 +4002,7 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
       MAP_PLACES.forEach(function (p) {
         var el = markers[p.id] && markers[p.id].getElement();
         if (el) el.setAttribute('aria-label', p.name + ' · ' + p.role);
-      });
-      window.requestAnimationFrame(function () {
+      });      window.requestAnimationFrame(function () {
         if (tripMap !== map) return;
         map.invalidateSize();
         fitVisible();
