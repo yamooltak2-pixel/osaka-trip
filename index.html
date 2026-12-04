@@ -243,9 +243,9 @@ details .body{font-size:16px;color:var(--ink-2)}
 .drive-note{font-size:13.5px;color:var(--ink-3);margin-top:6px;line-height:1.45}
 
 /* ---------- 주요 장소 지도 (Leaflet + OpenStreetMap) ---------- */
-.map-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
-.map-quick .btn{font-size:15px;min-height:46px;padding:8px 4px;gap:4px;white-space:nowrap}
-.map-quick .btn:active,.map-quick .btn.on{background:var(--accent-soft);border-color:#9dbfe8;color:#083d78}
+.map-filter{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.map-filter .btn{font-size:14px;min-height:42px;padding:6px 10px;flex:0 0 auto}
+.map-filter .btn[aria-pressed="true"]{background:var(--accent-soft);border-color:#9dbfe8;color:#083d78;font-weight:800}
 .trip-map{
   position:relative;z-index:0;height:280px;border-radius:12px;overflow:hidden;
   border:1px solid var(--line);background:#e9eef3;
@@ -263,6 +263,12 @@ details .body{font-size:16px;color:var(--ink-2)}
 .map-pin.hotel{border-color:#0b4f9e}
 .map-pin.kix{border-color:#0d6b3c}
 .map-pin.usj{border-color:#8a2f9e}
+.map-pin.clinic{border-color:#c62828}
+.map-pin.shop{border-color:#00796b}
+.map-pin.food{border-color:#b35900}
+.map-legend{margin-top:8px;line-height:1.7}
+.map-legend .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 3px 0 8px;vertical-align:middle}
+.map-legend .dot:first-child{margin-left:0}
 .map-pin-label{
   background:#0d2b4e;color:#fff;border:none;border-radius:8px;padding:2px 7px;
   font-size:12.5px;font-weight:800;line-height:1.35;box-shadow:0 2px 6px rgba(0,0,0,.28);
@@ -389,8 +395,8 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
 {
  "meta": {
   "title": "오사카 가족 여행 2026",
-  "dataCheckedAt": "2026-11-30",
-  "contentVersion": "2026-11-30.1",
+  "dataCheckedAt": "2026-12-04",
+  "contentVersion": "2026-12-04.1",
   "schemaVersion": 2,
   "appVersion": "1.2.2",
   "tripTz": "Asia/Tokyo",
@@ -412,7 +418,8 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
    "2026-11-19 갱신: USJ 방문일을 12/16(수)로 확정해 2일차가 USJ, 3일차가 오사카성·해유관 일정으로 바뀌었습니다. 입장권은 아직 구매 전입니다.",
    "2026-11-24 갱신: 귀국일(12/18) 공항 이동이 트립닷컴 비즈니스 6인승 샌딩(호텔 06:25 출발 → 간사이 T1 07:16 도착 예정, 한신고속 경유 약 51분)으로 확정되었습니다. 06:55 JR 관공쾌속·도보 후보는 일정에서 뺐습니다.",
    "2026-11-30 갱신: 비짓재팬웹(Visit Japan Web) 6인 등록을 마쳤습니다. 6명 모두 입국심사·세관신고까지 등록해 통합 QR 6장을 만들었고, 캡처해 대표 1명 휴대폰과 백업에 보관합니다. 여권번호·예약번호는 이 페이지에 넣지 않았습니다.",
-   "이 페이지의 자료는 2026-11-30에 갱신되었습니다. 기기에 저장된 예전 상태는 이 갱신본으로 다시 시작하되, 직접 체크한 체크리스트·확인사항과 개인 메모, 직접 추가한 항목은 그대로 남습니다. 바꾸기 직전 상태는 ‘저장·백업·복구’ 화면의 자동 복구본에 남습니다."
+   "2026-12-04 갱신: 3일차(12/17 목)를 오사카성·해유관에서 히로클리닉 오사카역앞원 마운자로 픽업 → 우메다(LINKS UMEDA·그랜드 프론트) 쇼핑·점심 → HEP FIVE 대관람차 → 숙소 휴식·냉장 보관 → 도톤보리 저녁(야키니쿠 하나미치)으로 바꿨습니다. 지도에 병원·우메다 쇼핑·관광지·식당 13곳 핀을 추가했습니다.",
+   "이 페이지의 자료는 2026-12-04에 갱신되었습니다. 기기에 저장된 예전 상태는 이 갱신본으로 다시 시작하되, 직접 체크한 체크리스트·확인사항과 개인 메모, 직접 추가한 항목은 그대로 남습니다. 바꾸기 직전 상태는 ‘저장·백업·복구’ 화면의 자동 복구본에 남습니다."
   ]
  },
  "party": [
@@ -1136,8 +1143,8 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
   {
    "date": "2026-12-17",
    "weekday": "목",
-   "title": "오사카성 · 해유관 · 나카노시마",
-   "note": "걷는 시간이 가장 긴 날입니다. 오전 오사카성, 오후 해유관, 밤 일루미네이션은 생략 가능 항목입니다.",
+   "title": "마운자로 픽업 · 우메다 쇼핑 · 도톤보리",
+   "note": "오전에 오사카역 앞 병원에서 마운자로를 받고, 우메다에서 점심·쇼핑과 대관람차를 즐긴 뒤 숙소에서 쉽니다. 저녁에는 도톤보리로 나갑니다. 병원 예약·사전 문진은 아직 확인이 필요합니다.",
    "items": [
     {
      "id": "d2-1",
@@ -1147,12 +1154,12 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
      "kind": "meal",
      "badge": "needs_check",
      "origin": "사용자 계획",
+     "checkedAt": "2026-12-04",
      "stay": "약 60분",
      "address": "호텔 몬토레 라 스루 오사카",
-     "hours": "",
      "booking": "조식 포함 여부 확인 필요",
      "note": "에어텔 조건에 조식이 포함됐는지 확인되지 않았습니다. 미포함이면 호텔 주변 편의점·카페를 이용하세요.",
-     "details": "아이와 어르신이 있다면 아침을 든든히 먹고 나가는 편이 좋습니다. 물과 간식은 미리 사 두세요.",
+     "details": "오늘은 10:00 병원 예약이 있어 08:40에는 숙소를 나섭니다. 물과 간식은 미리 사 두세요. 체온계·마스크가 있으면 챙기면 좋습니다.",
      "access": {
       "walk": "호텔 내",
       "stairs": "확인 필요",
@@ -1164,131 +1171,115 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
     },
     {
      "id": "d2-2",
-     "time": "08:50",
-     "endTime": "09:10",
-     "name": "호텔 → 오사카성 공원 (도보)",
+     "time": "08:40",
+     "endTime": "09:20",
+     "name": "숙소 → JR 교바시역 → 오사카역 (전철)",
      "kind": "move",
      "badge": "planned",
      "origin": "조사 참고",
-     "stay": "약 15~20분",
-     "address": "오사카비즈니스파크 → 오사카성 공원",
-     "hours": "",
-     "booking": "없음",
-     "note": "도보 15~20분은 추정값입니다. 계단·경사·엘리베이터 유무는 확인이 필요합니다.",
-     "details": "지하철로 이동하면 오사카비즈니스파크역 → 오사카성공원역 1정거장이지만, 역 안 이동과 계단이 더 부담일 수 있습니다. 걸을 수 있으면 도보가 오히려 편합니다.",
-     "travel": {
-      "mode": "도보",
-      "min": 18,
-      "source": "추정",
-      "stale": false
-     },
+     "checkedAt": "2026-12-04",
+     "stay": "약 30분 (도보 10분 + 전철 6분 + 도보 5~7분)",
+     "address": "호텔 몬토레 라 스루 오사카 → JR 교바시역 → JR 오사카역",
+     "hours": "JR 오사카환상선 교바시→오사카 2정거장 6분",
+     "booking": "JR 180엔 · ICOCA 등 교통카드",
+     "note": "JR 교바시역까지 구름다리로 도보 8~10분, 오사카환상선 6분, 오사카역에서 병원까지 도보 5~7분입니다. 09:10 전후 도착 예정으로 추정한 시간입니다.",
+     "details": "교바시역은 JR과 게이한 개찰구가 달라 JR 표지판을 따라가세요. 어르신·아이가 있으면 엘리베이터가 있는 출입구를 이용하세요. 지하철(오사카비즈니스파크역)로 가면 혼마치·우메다 환승이 필요해 JR 쪽이 단순합니다. 오사카역에서는 남쪽(사쿠라바시 쪽) 출구가 병원과 가깝습니다.",
      "access": {
-      "walk": "약 15~20분, 오사카성 공원 내 완만한 경사",
-      "stairs": "확인 필요",
+      "walk": "도보 10분(JR 교바시역까지) + 역내 이동",
+      "stairs": "구름다리·계단 있음 · 엘리베이터 표지판 확인",
       "wheelchair": "확인 필요",
-      "parking": "공원 주차장 유료(요금 확인 필요)"
+      "parking": ""
      },
      "links": {},
      "skip": "none"
     },
     {
      "id": "d2-3",
-     "time": "09:15",
-     "endTime": "10:45",
-     "name": "오사카성 천수각 (오사카성 박물관)",
+     "time": "09:40",
+     "endTime": "10:50",
+     "name": "히로클리닉 오사카역앞원 — 마운자로 진료·픽업",
      "kind": "visit",
-     "badge": "planned",
-     "origin": "공식 자료",
-     "stay": "약 90분",
-     "address": "오사카시 주오구 오사카성 1-1",
-     "phone": "+81-6-6941-3044",
-     "hours": "09:00~18:00 (마지막 입장 17:30) · 휴관 12/28~1/1",
-     "booking": "현장 구매 (성인 1,200엔 · 대학생·고등학생 600엔 · 중학생 이하 무료, 증빙 필요)",
-     "note": "개장 직후가 가장 덜 붐빕니다. 8층 전망대까지 오르는 동선의 엘리베이터·계단 상황은 확인이 필요합니다.",
-     "details": "2025-04-01부터 입장료가 성인 1,200엔으로 변경되었습니다(오사카성 풍신수길 석벽관 관람 포함). 중학생 이하는 무료지만 연령 확인 서류(학생증·여권 등)가 필요합니다. 전시실은 층마다 계단 이동이 있고 엘리베이터 대기 줄이 길 수 있어, 어르신과 함께라면 엘리베이터 우선 이용을 권합니다.",
+     "badge": "needs_check",
+     "origin": "조사 참고",
+     "checkedAt": "2026-12-04",
+     "stay": "약 50분 (접수·진료·수령)",
+     "address": "오사카시 기타구 우메다 · 梅田清和ビル 7F (오사카역 도보 5~7분)",
+     "hours": "화·수 휴진 · 12/17(목)은 진료일",
+     "booking": "예약·사전 문진 확인 필요 (공식 앱 또는 LINE 예약)",
+     "note": "예약과 사전 문진표 작성이 아직 확인되지 않았습니다. 여권 원본과 복용 중인 약(혈압약·고지혈증약) 메모를 챙기세요.",
+     "details": "실시간 한국어 번역 진료가 되고 진찰료는 무료, 엔화 신용카드로 결제합니다. 1개부터 최대 12개까지 처방되며 7.5mg 이상은 재고를 미리 확인해야 합니다. 문진표에는 현재 복용약을 빠짐없이 적으세요. 수령한 약은 아이스팩과 함께 보냉백에 넣고 호텔 냉장고(2~8°C)에 보관합니다. 냉동은 피하세요. 공식 안내에 한국 번호(+82)로 예약하는 방법과 한국어 앱 안내가 있습니다.",
      "travel": {
       "mode": "도보",
-      "min": 5,
+      "min": 7,
       "source": "추정",
       "stale": false
      },
+     "gmap": "https://maps.google.com/?cid=1474771564115660493",
      "access": {
-      "walk": "공원 내 도보 후 천수각 입구까지",
-      "stairs": "전시실 층간 계단 있음 · 엘리베이터 유무 확인 필요",
+      "walk": "오사카역에서 도보 5~7분",
+      "stairs": "건물 엘리베이터로 7층",
       "wheelchair": "확인 필요",
-      "parking": "공원 주차장은 유료이며 성수기 만차가 잦습니다(추정). 만차 시 오사카비즈니스파크(OBP) 주차장 또는 지하철 이용을 대안으로 보세요. 요금은 확인 필요."
+      "parking": ""
      },
      "links": {
-      "official": "https://www.osakacastle.net/guide/"
-     },
-     "opening": {
-      "open": "09:00",
-      "close": "18:00",
-      "lastEntry": "17:30",
-      "closed": "12/28~1/1"
+      "official": "https://www.hiro-clinic.or.jp/diet/ko/"
      },
      "skip": "none"
     },
     {
      "id": "d2-4",
-     "time": "10:55",
-     "endTime": "11:35",
-     "name": "오사카성 고자부네(황금배) 승선",
+     "time": "11:00",
+     "endTime": "12:05",
+     "name": "LINKS UMEDA · 그랜드 프론트 오사카 쇼핑",
      "kind": "visit",
      "badge": "planned",
-     "origin": "공식 자료",
-     "stay": "약 40분 (승선 20분 + 대기)",
-     "address": "오사카시 주오구 오사카성 2 · 극락교 북서쪽 승선장",
-     "phone": "+81-6-6314-3773",
-     "hours": "10:00~16:30 (최종편) · 10~15분 간격 · 악천후 결항",
-     "booking": "현장 구매 (성인 1,800엔 · 초·중학생 900엔 · 65세 이상 1,200엔)",
-     "note": "승하선 시 단차가 있는지 확인이 필요합니다. 어르신은 승선 전에 직원에게 도움을 요청하세요.",
-     "details": "내호를 약 20분 도는 코스입니다. 배에 지붕은 있지만 바람이 차므로 12월에는 방한 준비가 필요합니다. 정원이 작아 6명이 한 배에 타지 못할 수 있습니다.",
+     "origin": "조사 참고",
+     "checkedAt": "2026-12-04",
+     "stay": "약 65분",
+     "address": "오사카시 기타구 오후카초 · LINKS UMEDA / 그랜드 프론트 오사카",
+     "hours": "LINKS UMEDA 10:00~21:00 · 그랜드 프론트 11:00~21:00",
+     "booking": "없음",
+     "note": "병원에서 도보 2분(LINKS UMEDA), 3분(그랜드 프론트)입니다. 두 건물 모두 실내로 이어져 비가 와도 걷기 편합니다.",
+     "details": "LINKS UMEDA에는 요도바시카메라, 장난감·가전, 유니클로, 다이소, 식당가가 한 건물에 있습니다. 그랜드 프론트는 실내 쇼핑몰·카페·식당가로, 남관 7F에 점심 후보(히츠마부시 빈쵸)가 있습니다. 6명이 흩어지지 않도록 층별로 만날 시각을 정해 두세요.",
      "travel": {
       "mode": "도보",
-      "min": 8,
+      "min": 2,
       "source": "추정",
       "stale": false
      },
      "access": {
-      "walk": "천수각 북쪽 극락교까지 도보",
-      "stairs": "승하선 단차 확인 필요",
+      "walk": "병원에서 도보 2~3분, 건물 간 실내 연결",
+      "stairs": "에스컬레이터·엘리베이터 있음",
       "wheelchair": "확인 필요",
-      "parking": ""
+      "parking": "건물 주차장 유료"
      },
-     "links": {
-      "official": "https://www.banpr.co.jp/"
-     },
-     "opening": {
-      "open": "10:00",
-      "close": "16:30",
-      "closed": "연말연시·악천후"
-     },
-     "skip": "rain"
+     "links": {},
+     "skip": "none"
     },
     {
      "id": "d2-5",
-     "time": "11:45",
-     "endTime": "12:45",
-     "name": "점심 — 오사카성 공원 JO-TERRACE",
+     "time": "12:15",
+     "endTime": "13:25",
+     "name": "점심 — 히츠마부시 나고야 빈쵸 (그랜드 프론트 남관 7F)",
      "kind": "meal",
-     "badge": "planned",
+     "badge": "needs_check",
      "origin": "조사 참고",
-     "stay": "약 60분",
-     "address": "오사카시 주오구 오사카성 3-11",
-     "hours": "점포별 상이 (확인 필요)",
-     "booking": "예약 없음",
-     "note": "공원 안 상업시설입니다. 6명 동시 착석 가능 여부는 현장 확인이 필요합니다.",
-     "details": "공원 밖으로 나가면 이동이 길어집니다. 붐비면 공원 내 매점에서 간단히 먹고 오후 일정을 앞당기는 편이 낫습니다.",
+     "checkedAt": "2026-12-04",
+     "stay": "약 70분",
+     "address": "오사카시 기타구 오후카초 4-1 그랜드 프론트 오사카 남관 7F",
+     "hours": "점심 11:00~14:30 (건물 11:00~21:00)",
+     "booking": "예약 없음 · 6인 대기 가능(현장 확인)",
+     "note": "숯불 장어덮밥(히츠마부시) 집입니다. 6명이면 대기가 있을 수 있어 12:15 전후로 들어가는 편이 좋습니다.",
+     "details": "대안 식당도 같은 우메다에 있습니다. 간코 스시 우메다 본점(병원 옆 도보 2분, 6인 단체석 넓음), 다이키수산 회전초밥 호와이티 우메다점(지하상가 가성비), 조조엔 루쿠아 오사카점(10F 고급 야키니쿠 런치), 그릴 토요테이 한큐우메다점(12F 함백), 유카리 소네자키 본점(오코노미야키·야키소바). 지도 탭의 🍽️ 핀에서 위치를 확인하세요. 어르신·아이와 함께면 자극이 적은 스시·우동 쪽이 편합니다.",
      "travel": {
       "mode": "도보",
-      "min": 5,
+      "min": 3,
       "source": "추정",
       "stale": false
      },
      "access": {
-      "walk": "확인 필요",
-      "stairs": "확인 필요",
+      "walk": "같은 건물 안 이동",
+      "stairs": "엘리베이터 있음",
       "wheelchair": "확인 필요",
       "parking": ""
      },
@@ -1297,27 +1288,28 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
     },
     {
      "id": "d2-6",
-     "time": "13:25",
-     "endTime": "14:05",
-     "name": "오사카성 → 해유관 (전철)",
-     "kind": "move",
-     "badge": "needs_check",
+     "time": "13:40",
+     "endTime": "14:25",
+     "name": "HEP FIVE 대관람차 (또는 우메다 스카이빌딩 공중정원)",
+     "kind": "visit",
+     "badge": "planned",
      "origin": "조사 참고",
-     "stay": "약 35~40분 (추정)",
-     "address": "오사카성공원역 → 오사카코역(Osaka Metro 중앙선)",
-     "hours": "",
-     "booking": "ICOCA 등 교통카드",
-     "note": "환승 1~2회, 요금·소요 시간은 출발 시각에 따라 다릅니다. 역 엘리베이터 위치 확인이 필요합니다.",
-     "details": "JR 오사카조코엔역 → 벤텐초 → 오사카코역 경로도 있습니다. 어르신 동반이면 환승이 적은 경로를 역무원에게 문의하는 편이 빠릅니다.",
+     "checkedAt": "2026-12-04",
+     "stay": "약 15분 탑승 + 대기",
+     "address": "오사카시 기타구 가쿠다초 5-15 HEP FIVE 7F",
+     "hours": "11:00~21:00",
+     "booking": "현장 발권",
+     "note": "우메다의 빨간 대관람차입니다. 비·강풍이면 운휴할 수 있고, 그때는 우메다 스카이빌딩 공중정원(09:30~22:30)으로 바꾸세요.",
+     "details": "탑승은 약 15분입니다. 6명이 한 캐빈에 다 타지 못할 수 있어 순서를 나눠 탑니다. 대안인 우메다 스카이빌딩 공중정원은 여기서 도보 10~12분, 39층 360도 전망대이고 입장료가 따로 있습니다. 관람차 앞 도보 10분 안에 간코 스시·조조엔·유카리 등 식당이 있습니다.",
      "travel": {
-      "mode": "전철",
-      "min": 38,
+      "mode": "도보",
+      "min": 10,
       "source": "추정",
       "stale": false
      },
      "access": {
-      "walk": "역 내 이동 있음",
-      "stairs": "확인 필요",
+      "walk": "관람차까지 도보 10분",
+      "stairs": "건물 엘리베이터",
       "wheelchair": "확인 필요",
       "parking": ""
      },
@@ -1326,66 +1318,44 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
     },
     {
      "id": "d2-7",
-     "time": "14:15",
-     "endTime": "16:25",
-     "name": "해유관 (오사카 수족관)",
-     "kind": "visit",
+     "time": "14:35",
+     "endTime": "15:15",
+     "name": "숙소 복귀 (우메다 → 교바시)",
+     "kind": "move",
      "badge": "planned",
-     "origin": "공식 자료",
-     "stay": "약 2시간 10분",
-     "address": "오사카시 미나토구 가이간도리 1-1-10",
-     "phone": "+81-6-6576-5501",
-     "hours": "10:00~20:00 (입관 마감 19:00) · 계절 변동 · 1월 휴관일 있음",
-     "booking": "현장 또는 e-티켓 (성인 2,700엔 · 소·중학생 1,400엔 · 3세 이상 700엔 / 변동 가격제)",
-     "note": "입장권은 날짜·시간 지정 e-티켓이 편합니다. 12/17 요금은 공식 요금 캘린더에서 확인하세요.",
-     "details": "요금은 날짜별 변동 가격제라 위 금액은 기준가입니다. 관람 동선이 아래로 내려가는 구조라 유모차 이용 시 엘리베이터를 이용해야 합니다. 어르신은 중간중간 앉을 곳이 있으니 천천히 도세요. 근처 덴포잔 대관람차는 선택 일정입니다.",
-     "travel": {
-      "mode": "도보",
-      "min": 7,
-      "source": "공식",
-      "stale": false
-     },
+     "origin": "조사 참고",
+     "checkedAt": "2026-12-04",
+     "stay": "약 35분",
+     "address": "HEP FIVE → JR 오사카역 → JR 교바시역 → 호텔",
+     "booking": "JR 180엔",
+     "note": "오사카역까지 도보 10~12분, JR 6분, 교바시역에서 호텔까지 도보 8~10분입니다. 추정값입니다.",
+     "details": "짐이 늘었으면 오사카역에서 택시를 타는 편도 생각해 두세요(6명은 한 차에 못 타 차 2대 필요). 15:15까지 숙소에 도착해 마운자로를 냉장 보관합니다.",
      "access": {
-      "walk": "오사카코역 1번 출구에서 도보 약 5분",
-      "stairs": "에스컬레이터·엘리베이터 있음(확인 필요)",
+      "walk": "도보 + JR",
+      "stairs": "역 계단·구름다리",
       "wheelchair": "확인 필요",
-      "parking": "해유관 주차장이 만차이면 덴포잔 주차장을 이용합니다. 요금·만차 여부는 확인 필요."
+      "parking": ""
      },
-     "links": {
-      "official": "https://www.kaiyukan.com/",
-      "ticket": "https://www.kaiyukan.com/info/ticket/kaiyukan/"
-     },
-     "opening": {
-      "open": "10:00",
-      "close": "20:00",
-      "lastEntry": "19:00",
-      "closed": "1월 중 2일(확인 필요)"
-     },
+     "links": {},
      "skip": "none"
     },
     {
      "id": "d2-8",
-     "time": "16:35",
-     "endTime": "17:15",
-     "name": "휴식 — 해유관 카페 / 덴포잔 (선택)",
+     "time": "15:15",
+     "endTime": "17:20",
+     "name": "숙소 휴식 · 마운자로 냉장 보관",
      "kind": "rest",
      "badge": "planned",
      "origin": "사용자 계획",
-     "stay": "약 40분",
-     "address": "해유관 2층 카페 또는 덴포잔 상점가",
-     "hours": "점포별 상이",
+     "checkedAt": "2026-12-04",
+     "stay": "약 2시간",
+     "address": "호텔 몬토레 라 스루 오사카",
      "booking": "없음",
-     "note": "이 시간은 일부러 비워 둔 휴식 시간입니다. 일정이 밀리면 여기서 줄이세요.",
-     "details": "어르신과 아이가 함께 쉬려면 앉을 자리가 있는 실내가 좋습니다. 대관람차는 줄이 길면 생략하세요.",
-     "travel": {
-      "mode": "도보",
-      "min": 3,
-      "source": "추정",
-      "stale": false
-     },
+     "note": "받은 약은 아이스팩과 함께 보냉백에 넣어 호텔 냉장고(2~8°C)에 보관합니다. 냉동실은 피하세요.",
+     "details": "호텔 냉장고는 문을 자주 여닫으면 온도가 올라갑니다. 물병과 함께 두거나 냉장고 안쪽에 넣으세요. 어르신과 아이는 이 시간에 눕혀 두고, 원하면 16층 스파 트리니테(투숙객 무료 · 12:00~22:30, 입장 22:00까지)를 이용하세요. 7세 이상 혼욕 금지라 2020년생 아이는 성인과 같은 탕으로 갑니다.",
      "access": {
-      "walk": "확인 필요",
-      "stairs": "확인 필요",
+      "walk": "호텔 내",
+      "stairs": "객실·온천 이동 시 계단 확인",
       "wheelchair": "확인 필요",
       "parking": ""
      },
@@ -1394,27 +1364,21 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
     },
     {
      "id": "d2-9",
-     "time": "17:25",
-     "endTime": "18:25",
-     "name": "저녁 — 덴포잔 상점가",
-     "kind": "meal",
-     "badge": "planned",
-     "origin": "사용자 계획",
-     "stay": "약 60분",
-     "address": "오사카시 미나토구 지카코 3-13-9 일대",
-     "hours": "점포별 상이",
-     "booking": "예약 없음",
-     "note": "복권·회전초밥 등 선택지가 있습니다. 6명 착석 가능 여부를 먼저 확인하세요.",
-     "details": "상점가 안쪽은 바람이 덜합니다. 식사 후 바로 나카노시마로 이동합니다.",
-     "travel": {
-      "mode": "도보",
-      "min": 5,
-      "source": "추정",
-      "stale": false
-     },
+     "time": "17:20",
+     "endTime": "17:55",
+     "name": "숙소 → 도톤보리 이동",
+     "kind": "move",
+     "badge": "needs_check",
+     "origin": "조사 참고",
+     "checkedAt": "2026-12-04",
+     "stay": "약 30분",
+     "address": "호텔 몬토레 라 스루 오사카 → 도톤보리 (글리코상)",
+     "booking": "게이한 180엔 또는 지하철 240엔",
+     "note": "교바시역 게이한선 → 요도야바시역 약 6분 + 도보 10분, 또는 오사카비즈니스파크역 → 혼마치 환승 → 난바역 약 20분입니다. 추정값입니다.",
+     "details": "저녁 시간대라 게이한 쪽이 덜 붐빕니다. 난바역으로 들어가면 도톤보리 중심까지 도보 5~10분 더 걸립니다. 어르신이 지치면 택시 2대를 이용하세요(약 1,500~2,000엔대, 교통 상황에 따라 다름).",
      "access": {
-      "walk": "확인 필요",
-      "stairs": "확인 필요",
+      "walk": "역에서 도보 10분",
+      "stairs": "역 계단·에스컬레이터",
       "wheelchair": "확인 필요",
       "parking": ""
      },
@@ -1423,27 +1387,28 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
     },
     {
      "id": "d2-10",
-     "time": "19:00",
-     "endTime": "19:35",
-     "name": "오사카코 → 나카노시마 (전철)",
-     "kind": "move",
-     "badge": "planned",
+     "time": "18:00",
+     "endTime": "19:30",
+     "name": "저녁 — 야키니쿠 하나미치 (도톤보리)",
+     "kind": "meal",
+     "badge": "needs_check",
      "origin": "조사 참고",
-     "stay": "약 30분 (추정)",
-     "address": "오사카코역 → 나니와바시역(게이한 나카노시마선)",
-     "hours": "",
-     "booking": "교통카드",
-     "note": "환승 1회 추정. 나니와바시역 출구에서 회장까지 도보 이동이 있습니다.",
-     "details": "짐이 많으면 호텔로 먼저 돌아가 짐을 두고 나오는 편이 낫습니다.",
+     "checkedAt": "2026-12-04",
+     "stay": "약 90분",
+     "address": "오사카시 주오구 도톤보리 · 글리코상 도보 1분",
+     "hours": "무휴 12:00~24:00",
+     "booking": "예약 권장 (6인 · 개별 룸)",
+     "note": "개별 룸과 한국어 QR 주문이 됩니다. 6명이면 예약하는 편이 안전합니다.",
+     "details": "글리코상에서 도보 1분 거리입니다. 예약이 안 되면 같은 도톤보리 안에서 Tachizushi Honten(닛폰바시, 에비스초역 도보 2~5분 · 11:30~14:00, 17:00~22:30 · 가성비 스시)로 바꿀 수 있습니다. 다만 Tachizushi는 전 좌석 흡연 가능이라 아이·어르신과 함께면 주의하세요.",
      "travel": {
-      "mode": "전철",
-      "min": 30,
+      "mode": "도보",
+      "min": 3,
       "source": "추정",
       "stale": false
      },
      "access": {
-      "walk": "역에서 회장까지 도보",
-      "stairs": "확인 필요",
+      "walk": "글리코상 도보 1분",
+      "stairs": "건물 계단·엘리베이터 확인 필요",
       "wheelchair": "확인 필요",
       "parking": ""
      },
@@ -1452,63 +1417,45 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
     },
     {
      "id": "d2-11",
-     "time": "19:45",
-     "endTime": "20:45",
-     "name": "OSAKA 광의 르네상스 2026 (나카노시마)",
+     "time": "19:30",
+     "endTime": "20:40",
+     "name": "도톤보리 야경·쇼핑",
      "kind": "visit",
      "badge": "optional",
-     "origin": "공식 자료",
-     "stay": "약 60분",
-     "address": "오사카시청 앞 ~ 나카노시마 공원 (나니와바시역·오에바시역 주변)",
-     "hours": "2026-12-11 ~ 12-25 · 17:00~25:00 (프로젝션 매핑 17:30~21:30)",
-     "booking": "없음 · 무료",
-     "note": "야외 행사입니다. 비·강풍이면 일부 중단될 수 있어 대체 일정을 보세요. 체력이 부족하면 생략하세요.",
-     "details": "大阪市中央公会堂 프로젝션 매핑은 약 7~10분, 12분 간격으로 상영됩니다(공식 자료 기준 21:20 마지막). 12/11~12/25 한정이며 관람 무료입니다. 행사 기간 16:00~22:00 차량 통행이 제한됩니다.",
-     "travel": {
-      "mode": "도보",
-      "min": 6,
-      "source": "추정",
-      "stale": false
-     },
+     "origin": "사용자 계획",
+     "checkedAt": "2026-12-04",
+     "stay": "약 70분",
+     "address": "오사카시 주오구 도톤보리 1초메 일대",
+     "hours": "상점별 상이",
+     "booking": "없음",
+     "note": "글리코상·도톤보리강 야경을 보고 주변 상점을 둘러봅니다. 체력이 부족하면 이 항목을 빼고 바로 숙소로 가세요.",
+     "details": "사람이 많은 시간대라 6명이 떨어지지 않게 앞사람을 정해 두세요. 강변은 바람이 차서 목도리·핫팩이 있으면 좋습니다. 20:40에는 숙소로 돌아갑니다.",
      "access": {
-      "walk": "강변 산책로, 노면 평탄(추정)",
-      "stairs": "확인 필요",
+      "walk": "도톤보리 보행로",
+      "stairs": "없음",
       "wheelchair": "확인 필요",
-      "parking": "행사 기간 16:00~22:00 차량 통행 제한 — 주차 후 도보 이동을 권합니다."
+      "parking": ""
      },
-     "links": {
-      "official": "https://hikari-kyoen.com/core/renaissance/"
-     },
-     "opening": {
-      "open": "17:00",
-      "close": "25:00",
-      "closed": "12/11~12/25 외"
-     },
+     "links": {},
      "skip": "tired"
     },
     {
      "id": "d2-12",
-     "time": "21:05",
-     "endTime": "21:25",
-     "name": "나카노시마 → 호텔 (전철)",
+     "time": "20:40",
+     "endTime": "21:15",
+     "name": "도톤보리 → 숙소 복귀",
      "kind": "move",
      "badge": "planned",
      "origin": "조사 참고",
-     "stay": "약 20분 (추정)",
-     "address": "나니와바시역 → 교바시역",
-     "hours": "",
-     "booking": "교통카드",
-     "note": "막차 시간은 확인하지 않았습니다. 21시 이전 이동을 권합니다.",
-     "details": "게이한 나카노시마선 → 京橋 방면으로 이동하거나, 요도야바시역에서 지하철로 이동합니다.",
-     "travel": {
-      "mode": "전철",
-      "min": 20,
-      "source": "추정",
-      "stale": false
-     },
+     "checkedAt": "2026-12-04",
+     "stay": "약 35분",
+     "address": "도톤보리 → 요도야바시역(게이한) → 교바시역 → 호텔",
+     "booking": "게이한 180엔",
+     "note": "게이한 요도야바시역에서 교바시역 약 6분, 도보 10분입니다. 막차 전에 이동하세요(추정).",
+     "details": "밤에는 도톤보리에서 택시 잡기가 어려울 수 있습니다. 게이한 막차 시각을 역에서 확인하고, 늦어지면 택시를 미리 불러 두세요.",
      "access": {
-      "walk": "확인 필요",
-      "stairs": "확인 필요",
+      "walk": "도보 10분 + 전철",
+      "stairs": "역 계단",
       "wheelchair": "확인 필요",
       "parking": ""
      },
@@ -2113,9 +2060,9 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
    "date": "2026-12-17",
    "time": "13:45",
    "endTime": "15:55",
-   "status": "needs_action",
+   "status": "cancelled",
    "route": "오사카시 미나토구 가이간도리 1-1-10",
-   "details": "성인 2,700엔 · 소·중학생 1,400엔 · 3세 이상 700엔 (기준가, 날짜별 변동 가격제)",
+   "details": "3일차(12/17) 일정을 우메다·도톤보리로 바꿔 이번 여행에서는 가지 않습니다. 성인 2,700엔 · 소·중학생 1,400엔 · 3세 이상 700엔 (기준가, 날짜별 변동 가격제)",
    "docs": [
     {
      "label": "e-티켓 QR",
@@ -2125,7 +2072,7 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
     }
    ],
    "notify": "미설정",
-   "linkedItemId": "d2-7",
+   "linkedItemId": "",
    "link": "https://www.kaiyukan.com/info/ticket/kaiyukan/"
   },
   {
@@ -2136,9 +2083,9 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
    "date": "2026-12-17",
    "time": "10:55",
    "endTime": "11:35",
-   "status": "planned",
+   "status": "cancelled",
    "route": "오사카성 극락교 북서쪽 승선장",
-   "details": "성인 1,800엔 · 초·중학생 900엔 · 65세 이상 1,200엔. 예약 없이 현장 구매, 악천후 결항 가능.",
+   "details": "3일차(12/17) 일정을 우메다·도톤보리로 바꿔 이번 여행에서는 가지 않습니다. 성인 1,800엔 · 초·중학생 900엔 · 65세 이상 1,200엔. 예약 없이 현장 구매, 악천후 결항 가능.",
    "docs": [
     {
      "label": "승선권",
@@ -2148,7 +2095,7 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
     }
    ],
    "notify": "미설정",
-   "linkedItemId": "d2-4",
+   "linkedItemId": "",
    "link": "https://www.banpr.co.jp/"
   },
   {
@@ -2260,8 +2207,8 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
     "category": "입장권",
     "status": "estimate",
     "currency": "JPY",
-    "amount": 12900,
-    "note": "성인 2,700×4 + 소·중학생 1,400 + 3세 이상 700",
+    "amount": 0,
+    "note": "3일차(12/17) 일정 변경으로 이번 여행에서는 지출 예정이 없어 0으로 두었습니다. 참고 금액은 12,900엔이었습니다.",
     "refundCondition": ""
    },
    {
@@ -2270,8 +2217,8 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
     "category": "입장권",
     "status": "estimate",
     "currency": "JPY",
-    "amount": 4800,
-    "note": "성인 1,200엔 × 4 · 중학생 이하는 무료(증빙 필요)",
+    "amount": 0,
+    "note": "3일차(12/17) 일정 변경으로 이번 여행에서는 지출 예정이 없어 0으로 두었습니다. 참고 금액은 4,800엔이었습니다.",
     "refundCondition": ""
    },
    {
@@ -2280,8 +2227,8 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
     "category": "입장권",
     "status": "estimate",
     "currency": "JPY",
-    "amount": 7500,
-    "note": "성인 1,800×3 + 65세 이상 1,200 + 소아 900",
+    "amount": 0,
+    "note": "3일차(12/17) 일정 변경으로 이번 여행에서는 지출 예정이 없어 0으로 두었습니다. 참고 금액은 7,500엔이었습니다.",
     "refundCondition": "악천후 결항 시 환불 — 현장 규정 확인"
    },
    {
@@ -2374,7 +2321,7 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
   },
   {
    "id": "k6",
-   "text": "해유관 e-티켓(날짜·시간 지정) 구매",
+   "text": "히로클리닉 오사카역앞원 예약·사전 문진표 제출 확인 (12/17 10:00)",
    "done": false
   },
   {
@@ -2502,10 +2449,10 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
   },
   {
    "id": "q9",
-   "text": "오사카성 엘리베이터·휠체어 접근성 — 미확인",
+   "text": "마운자로 보관 — 호텔 냉장고 온도(2~8°C)·보냉백 준비 미확인",
    "done": false,
-   "owner": "앱 조사",
-   "impact": "어르신 동선 조정 필요할 수 있음"
+   "owner": "사용자",
+   "impact": "수령 후 상온 방치 시 사용할 수 없음"
   },
   {
    "id": "q10",
@@ -2520,19 +2467,19 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
    "id": "a1",
    "dayDate": "2026-12-17",
    "condition": "비·강풍",
-   "title": "3일차 비 오면: 실내 중심으로 압축",
-   "note": "오사카성 공원 산책과 고자부네(야외)를 빼고, 천수각 → 해유관 → 하루카스 300 순서로 바꿉니다.",
+   "title": "3일차 비 오면: 실내 위주로 바꾸기",
+   "note": "병원·쇼핑은 실내라 그대로 두고, 야외인 대관람차와 도톤보리 산책만 줄입니다.",
    "steps": [
-    "09:30 오사카성 천수각 (실내 전시·전망) — 엘리베이터 대기 확인",
-    "11:30 점심 JO-TERRACE (비 오면 매장 대기 길어짐)",
-    "13:00 해유관 (전 구간 실내) — 이동은 지상·역 계단 포함",
-    "16:30 하루카스 300 전망대 (실내, 09:00~22:00)",
-    "18:30 덴노지 주변 저녁 후 귀숙"
+    "09:40 히로클리닉 (실내) — 우산은 접수처에 두기",
+    "11:00 LINKS UMEDA·그랜드 프론트 (건물 간 실내 연결) — 비 오면 매장 대기 길어짐",
+    "13:40 대관람차 대신 우메다 스카이빌딩 공중정원(실내 전망대, 09:30~22:30)으로 변경",
+    "15:15 숙소 휴식·마운자로 냉장 보관",
+    "18:00 도톤보리 저녁은 그대로, 야경 산책(19:30)은 생략하고 일찍 복귀"
    ],
    "cautions": [
-    "실내 시설도 이동 구간은 지상·계단·에스컬레이터를 지납니다. 무장애라고 가정하지 마세요.",
-    "나카노시마 일루미네이션(야외)은 생략합니다.",
-    "하루카스 300 입장료는 별도 발생합니다(성인 2,200엔·소·중학생 900엔)."
+    "공중정원 입장료는 별도입니다(현장 확인).",
+    "비 오는 날 도톤보리 보행로는 미끄럽고 사람이 더 붐빕니다.",
+    "실내 시설도 이동 구간에 계단·에스컬레이터가 있습니다. 무장애라고 가정하지 마세요."
    ]
   },
   {
@@ -2627,7 +2574,7 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
   "note": "예보와 실제는 다를 수 있습니다. '예측'과 '확인된 사실'을 구분해 표시하고, 개방 여부는 시설 공식 안내를 따르세요."
  },
  "notices": [
-  "장소 정보는 2026-11-15에 확인한 값이고, 2026-11-19에 확정된 공항 픽업(INNN)·USJ 방문일(12/16), 2026-11-24에 확정된 귀국일(12/18) 공항 샌딩(트립닷컴 6인승), 2026-11-30에 마친 비짓재팬웹 6인 등록을 반영했습니다. 요금·영업시간은 바뀔 수 있습니다.",
+  "장소 정보는 2026-11-15에 확인한 값에 2026-12-04 3일차 변경(히로클리닉·우메다·도톤보리)을 반영했고, 2026-11-19 공항 픽업(INNN)·USJ 방문일(12/16), 2026-11-24 귀국일(12/18) 공항 샌딩(트립닷컴 6인승), 2026-11-30 비짓재팬웹 6인 등록도 함께 들어 있습니다. 요금·영업시간은 바뀔 수 있습니다.",
   "확인된 예약 정보(항공·숙소) 외의 시간은 계획이며, 추정값과 확인 필요 항목을 배지로 구분했습니다.",
   "도보 시간·계단·휠체어 접근성은 실측하지 않았습니다. '추정' 또는 '확인 필요'로 표시했습니다.",
   "이 앱은 예약·결제를 대신 하지 않습니다. 링크는 공식 사이트로 이동만 합니다."
@@ -3792,15 +3739,74 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
      핀 좌표는 구글 지도에서 확인한 값입니다. 지도 라이브러리는 처음 필요할 때만
      불러오고, 인터넷이 없으면 목록과 구글 지도 링크로 대신합니다. */
   var MAP_PLACES = [
-    { id: 'hotel', emoji: '🏨', short: '호텔', name: '호텔 몬토레 라 스루 오사카',
+    { id: 'hotel', cat: 'base', pin: 'hotel', strong: true, emoji: '🏨', short: '호텔', name: '호텔 몬토레 라 스루 오사카',
       role: '숙소 · 12/15~18 (3박)', lat: 34.6938858, lng: 135.5325623,
       gmap: 'https://maps.google.com/?cid=1227554916086652441' },
-    { id: 'kix', emoji: '✈️', short: '공항', name: '간사이국제공항 제1터미널',
+    { id: 'kix', cat: 'base', pin: 'kix', strong: true, emoji: '✈️', short: '공항', name: '간사이국제공항 제1터미널',
       role: '입·출국 · 12/15 도착 / 12/18 출발', lat: 34.4319994, lng: 135.2366019,
       gmap: 'https://maps.google.com/?cid=17397871139225636744' },
-    { id: 'usj', emoji: '🎢', short: 'USJ', name: '유니버설 스튜디오 재팬 (USJ)',
+    { id: 'usj', cat: 'base', pin: 'usj', strong: true, emoji: '🎢', short: 'USJ', name: '유니버설 스튜디오 재팬 (USJ)',
       role: '2일차 방문 · 12/16', lat: 34.6656768, lng: 135.4323185,
-      gmap: 'https://maps.google.com/?cid=3892796888607511210' }
+      gmap: 'https://maps.google.com/?cid=3892796888607511210' },
+    { id: 'hiro', cat: 'clinic', pin: 'clinic', strong: true, emoji: '🏥', short: '병원', name: '히로클리닉 오사카역앞원',
+      role: '12/17(목) 10:00 마운자로 픽업 · 梅田清和ビル 7F (여권 원본·복용약 메모 지참)',
+      lat: 34.7059849, lng: 135.4965808,
+      gmap: 'https://maps.google.com/?cid=1474771564115660493' },
+    { id: 'links', cat: 'shop', pin: 'shop', emoji: '🛍️', short: '링크스', name: 'LINKS UMEDA (요도바시 우메다)',
+      role: '병원 도보 2분 · 장난감/가전/유니클로/다이소/식당가 (10:00~21:00)',
+      lat: 34.704704, lng: 135.4965441,
+      gmap: 'https://maps.google.com/?cid=11921849483679978371' },
+    { id: 'grandfront', cat: 'shop', pin: 'shop', emoji: '🛍️', short: '그랜드프론트', name: '그랜드 프론트 오사카',
+      role: '병원 도보 3분 · 실내 쇼핑·카페·식당가 (11:00~21:00)',
+      lat: 34.7038319, lng: 135.4949259,
+      gmap: 'https://maps.google.com/?cid=749935559767271893' },
+    { id: 'hepfive', cat: 'shop', pin: 'shop', emoji: '🎡', short: '관람차', name: 'HEP FIVE 대관람차',
+      role: '우메다 빨간 대관람차 · 약 15분 탑승 (11:00~21:00)',
+      lat: 34.7040897, lng: 135.5004632,
+      gmap: 'https://maps.google.com/?cid=7311547120174286369' },
+    { id: 'sky', cat: 'shop', pin: 'shop', emoji: '🌆', short: '전망대', name: '우메다 스카이빌딩 공중정원',
+      role: '360도 전망대 (09:30~22:30)',
+      lat: 34.7054375, lng: 135.4903279,
+      gmap: 'https://maps.google.com/?cid=5170383595001406343' },
+    { id: 'hanamichi', cat: 'food', pin: 'food', emoji: '🥩', short: '하나미치', name: '야키니쿠 하나미치 (도톤보리)',
+      role: '글리코상 도보 1분 · 개별 룸·한국어 QR 주문·무휴 12:00~24:00 (예약 권장)',
+      lat: 34.6696848, lng: 135.5019408,
+      gmap: 'https://maps.google.com/?cid=14506739987841742129' },
+    { id: 'tachizushi', cat: 'food', pin: 'food', emoji: '🍣', short: '다치즈시', name: 'Tachizushi Honten (닛폰바시)',
+      role: '에비스초역 도보 2~5분 가성비 스시 · 11:30~14:00, 17:00~22:30 (전석 흡연 가능 주의)',
+      lat: 34.6585549, lng: 135.5059882,
+      gmap: 'https://maps.google.com/?cid=6848784102172110069' },
+    { id: 'bincho', cat: 'food', pin: 'food', emoji: '🐟', short: '빈쵸', name: '히츠마부시 나고야 빈쵸 (우메다)',
+      role: '그랜드 프론트 남관 7F 숯불 장어덮밥 · 점심 11:00~14:30',
+      lat: 34.7039632, lng: 135.49469,
+      gmap: 'https://maps.google.com/?cid=4741083936034205244' },
+    { id: 'jojoen', cat: 'food', pin: 'food', emoji: '🥩', short: '조조엔', name: '조조엔 루쿠아 오사카점 (우메다)',
+      role: '루쿠아 10F 고급 야키니쿠 · 점심 런치 추천 (11:00~23:00)',
+      lat: 34.7027432, lng: 135.4946014,
+      gmap: 'https://maps.google.com/?cid=8607840008087904327' },
+    { id: 'toyotei', cat: 'food', pin: 'food', emoji: '🍳', short: '토요테이', name: '그릴 토요테이 한큐우메다점',
+      role: '한큐백화점 12F 백년 양식 함바그 (11:00~22:00)',
+      lat: 34.7024567, lng: 135.4985209,
+      gmap: 'https://maps.google.com/?cid=10411206193375310360' },
+    { id: 'yukari', cat: 'food', pin: 'food', emoji: '🥞', short: '유카리', name: '유카리 소네자키 본점 (우메다)',
+      role: '오코노미야키·야키소바 (11:00~23:00)',
+      lat: 34.7009129, lng: 135.500472,
+      gmap: 'https://maps.google.com/?cid=9013084633853151532' },
+    { id: 'ganko', cat: 'food', pin: 'food', emoji: '🍱', short: '간코스시', name: '간코 스시 우메다 본점',
+      role: '병원 바로 옆 도보 2분 · 6인 단체석 넓은 일식/스시/우동 (11:00~23:00)',
+      lat: 34.7065138, lng: 135.4975573,
+      gmap: 'https://maps.google.com/?cid=10877322346747794716' },
+    { id: 'daiki', cat: 'food', pin: 'food', emoji: '🍣', short: '다이키', name: '다이키수산 회전초밥 호와이티 우메다점',
+      role: '우메다 지하상가 가성비 회전초밥 (11:00~22:30)',
+      lat: 34.7025432, lng: 135.5016529,
+      gmap: 'https://maps.google.com/?cid=5858237154775445525' }
+  ];
+  var MAP_CATS = [
+    { id: 'all', label: '전체' },
+    { id: 'base', label: '🏨 숙소·공항·USJ' },
+    { id: 'clinic', label: '🏥 병원' },
+    { id: 'shop', label: '🛍️ 쇼핑·관광' },
+    { id: 'food', label: '🍽️ 맛집' }
   ];
   var tripMap = null;
   var leafletLoader = { loading: false, failed: false, queue: [] };
@@ -3817,25 +3823,43 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
     return null;
   }
 
+  function mapCatList(cat) {
+    var out = [];
+    MAP_PLACES.forEach(function (p) { if (cat === 'all' || p.cat === cat) out.push(p); });
+    return out;
+  }
+
   function mapCard() {
     var h = '<div class="card">' +
       '<div class="card-head"><div><h3>주요 장소 지도</h3>' +
-      '<p class="small muted">숙소·공항·USJ 세 곳의 실제 위치입니다. 핀을 누르면 일정 역할과 Google 지도 링크가 나옵니다.</p></div>' +
-      '<span class="badge plain">3곳</span></div>' +
-      '<div class="map-quick" role="group" aria-label="지도에서 장소 찾기">' +
-      MAP_PLACES.map(function (p) {
-        return '<button type="button" class="btn" data-map-focus="' + p.id + '" aria-label="' + esc(p.name) + ' 위치로 이동">' +
-          '<span aria-hidden="true">' + p.emoji + '</span>' + esc(p.short) + '</button>';
+      '<p class="small muted">숙소·공항·USJ와 12/17 일정의 병원·쇼핑·관광지·식당 ' + MAP_PLACES.length + '곳입니다. 분류 버튼으로 좁혀 보거나 핀을 누르면 설명과 Google 지도 링크가 나옵니다.</p></div>' +
+      '<span class="badge plain">' + MAP_PLACES.length + '곳</span></div>' +
+      '<div class="map-filter" role="group" aria-label="분류로 장소 고르기">' +
+      MAP_CATS.map(function (c) {
+        return '<button type="button" class="btn" data-map-cat="' + c.id + '" aria-pressed="' + (c.id === 'all') + '">' + esc(c.label) + '</button>';
       }).join('') +
       '</div>' +
-      '<div class="trip-map" id="trip-map" role="application" aria-label="오사카 숙소·공항·유니버설 스튜디오 위치 지도"></div>' +
-      '<p class="hint" id="map-hint">지도는 인터넷이 연결될 때 표시됩니다. 휴대폰에서는 한 손가락 밀기로 페이지가 스크롤되고, 지도는 두 손가락으로 확대·축소하거나 위 버튼으로 장소를 고르세요.</p>' +
-      '<details><summary>장소 세 곳과 Google 지도 링크</summary><div class="body"><ul class="list-plain map-list">' +
-      MAP_PLACES.map(function (p) {
-        return '<li><span class="grow"><b>' + p.emoji + ' ' + esc(p.name) + '</b><br><span class="small muted">' + esc(p.role) + '</span></span>' +
-          '<a class="btn btn-sm" href="' + p.gmap + '" target="_blank" rel="noopener">Google 지도</a></li>';
+      '<div class="trip-map" id="trip-map" role="application" aria-label="오사카 여행 장소 지도"></div>' +
+      '<p class="hint" id="map-hint">지도는 인터넷이 연결될 때 표시됩니다. 휴대폰에서는 한 손가락 밀기로 페이지가 스크롤되고, 지도는 두 손가락으로 확대·축소하거나 위 분류 버튼으로 좁혀 보세요.</p>' +
+      '<details><summary>장소 ' + MAP_PLACES.length + '곳 목록과 Google 지도 링크</summary><div class="body">' +
+      MAP_CATS.slice(1).map(function (c) {
+        var list = mapCatList(c.id);
+        if (!list.length) return '';
+        return '<h4 style="margin:12px 0 4px">' + esc(c.label) + '</h4><ul class="list-plain map-list">' +
+          list.map(function (p) {
+            return '<li><span class="grow"><b>' + p.emoji + ' ' + esc(p.name) + '</b><br><span class="small muted">' + esc(p.role) + '</span></span>' +
+              '<button type="button" class="btn btn-sm" data-map-focus="' + p.id + '" aria-label="' + esc(p.name) + ' 위치로 이동">지도에서</button>' +
+              '<a class="btn btn-sm" href="' + p.gmap + '" target="_blank" rel="noopener">Google 지도</a></li>';
+          }).join('') + '</ul>';
       }).join('') +
-      '</ul></div></details>' +
+      '</div></details>' +
+      '<p class="map-legend small muted">핀 테두리 색:' +
+      '<span class="dot" style="background:#0b4f9e"></span>숙소' +
+      '<span class="dot" style="background:#0d6b3c"></span>공항' +
+      '<span class="dot" style="background:#8a2f9e"></span>USJ' +
+      '<span class="dot" style="background:#c62828"></span>병원' +
+      '<span class="dot" style="background:#00796b"></span>쇼핑·관광' +
+      '<span class="dot" style="background:#b35900"></span>맛집</p>' +
       '</div>';
     return h;
   }
@@ -3920,28 +3944,47 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자'
       }).addTo(map);
 
-      var bounds = L.latLngBounds([]);
       var markers = {};
       MAP_PLACES.forEach(function (p) {
         var icon = L.divIcon({
           className: '',
-          html: '<div class="map-pin ' + p.id + '">' + p.emoji + '</div>',
+          html: '<div class="map-pin ' + p.pin + '">' + p.emoji + '</div>',
           iconSize: [38, 38],
           iconAnchor: [19, 19],
           popupAnchor: [0, -22]
         });
         var marker = L.marker([p.lat, p.lng], { icon: icon, title: p.name, alt: p.name, keyboard: true }).addTo(map);
-        marker.bindTooltip(p.short, { permanent: true, direction: 'top', offset: [0, -20], className: 'map-pin-label' });
+        /* 이름표는 숙소·공항·USJ·병원만 항상 띄우고, 나머지는 누르거나 올렸을 때 보입니다. */
+        marker.bindTooltip(p.short, { permanent: !!p.strong, direction: 'top', offset: [0, -20], className: 'map-pin-label' });
         marker.bindPopup('<div><b>' + p.emoji + ' ' + esc(p.name) + '</b>' +
           '<div class="small muted" style="margin:4px 0 8px">' + esc(p.role) + '</div>' +
           '<a class="btn btn-sm" href="' + p.gmap + '" target="_blank" rel="noopener">Google 지도에서 열기</a></div>',
           { maxWidth: 240 });
         markers[p.id] = marker;
-        bounds.extend([p.lat, p.lng]);
       });
 
-      /* 초기에 세 핀이 모두 보이도록 맞춥니다. */
-      map.fitBounds(bounds, { padding: [38, 38] });
+      /* 분류 버튼에 맞춰 보이는 핀만 남기고, 보이는 핀이 모두 들어오게 맞춥니다. */
+      function fitVisible() {
+        var b = L.latLngBounds([]);
+        MAP_PLACES.forEach(function (p) {
+          if (map.hasLayer(markers[p.id])) b.extend([p.lat, p.lng]);
+        });
+        if (b.isValid()) map.fitBounds(b, { padding: [38, 38], maxZoom: 15 });
+      }
+
+      function applyCat(cat) {
+        MAP_PLACES.forEach(function (p) {
+          var on = cat === 'all' || p.cat === cat;
+          if (on && !map.hasLayer(markers[p.id])) markers[p.id].addTo(map);
+          if (!on && map.hasLayer(markers[p.id])) map.removeLayer(markers[p.id]);
+        });
+        fitVisible();
+        Array.prototype.forEach.call(document.querySelectorAll('[data-map-cat]'), function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-map-cat') === cat ? 'true' : 'false');
+        });
+      }
+
+      applyCat('all');
       /* 핀은 지도에 그려진 다음에야 요소가 생깁니다. 그 뒤에 읽어주는 이름을 붙입니다. */
       MAP_PLACES.forEach(function (p) {
         var el = markers[p.id] && markers[p.id].getElement();
@@ -3950,7 +3993,11 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
       window.requestAnimationFrame(function () {
         if (tripMap !== map) return;
         map.invalidateSize();
-        map.fitBounds(bounds, { padding: [38, 38] });
+        fitVisible();
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll('[data-map-cat]'), function (b) {
+        b.addEventListener('click', function () { applyCat(b.getAttribute('data-map-cat')); });
       });
 
       Array.prototype.forEach.call(document.querySelectorAll('[data-map-focus]'), function (b) {
@@ -3958,8 +4005,10 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
           var p = mapPlace(b.getAttribute('data-map-focus'));
           var marker = p && markers[p.id];
           if (!marker) return;
+          if (!map.hasLayer(marker)) marker.addTo(map);
           marker.openPopup();
-          map.flyTo([p.lat, p.lng], 14, { duration: 0.6 });
+          map.flyTo([p.lat, p.lng], 16, { duration: 0.6 });
+          if (host.scrollIntoView) host.scrollIntoView({ block: 'center', behavior: 'smooth' });
         });
       });
     });
@@ -4039,9 +4088,12 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
 
   /* ---------------- 일정 ---------------- */
   function mapsBlock(it) {
-    var links = C.buildMapLinks(it.name, it.address || '');
+    var links = C.buildMapLinks(it.mapName || it.name, it.address || '');
     var html = '<div class="maplinks">';
-    html += '<a class="btn btn-sm" href="' + links.google.href + '" target="_blank" rel="noopener">Google 지도</a>';
+    if (it.gmap) {
+      html += '<a class="btn btn-sm full" href="' + esc(it.gmap) + '" target="_blank" rel="noopener">Google 지도 (확인된 위치)</a>';
+    }
+    html += '<a class="btn btn-sm" href="' + links.google.href + '" target="_blank" rel="noopener">Google 지도 검색</a>';
     html += '<a class="btn btn-sm" href="' + links.apple.href + '" target="_blank" rel="noopener">Apple 지도</a>';
     html += '<a class="btn btn-sm" href="' + links.naver.href + '" target="_blank" rel="noopener">네이버 지도</a>';
     html += '<a class="btn btn-sm" href="' + links.kakao.href + '" target="_blank" rel="noopener">카카오맵</a>';
@@ -4054,7 +4106,7 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
       html += '<a class="btn btn-sm full" href="tel:' + esc(it.phone.replace(/[^\d+]/g, '')) + '">전화 걸기 ' + esc(it.phone) + '</a>';
     }
     html += '</div>';
-    html += '<p class="drive-note">지도 링크는 <b>장소명 + 주소 검색</b>으로 엽니다(좌표를 확인하지 않아 좌표 링크를 만들지 않았습니다). 티맵·카카오내비는 앱이 설치되어 있어야 열리고, 출발지·도착지는 앱에서 지정하세요. 운전 검색어: ' + esc(C.driveSearchText(it.name, it.address || '')) + '</p>';
+    html += '<p class="drive-note">' + (it.gmap ? '맨 위 버튼은 확인한 위치(장소 ID)로 열리고, 나머지 지도 링크는 <b>장소명 + 주소 검색</b>으로 엽니다.' : '지도 링크는 <b>장소명 + 주소 검색</b>으로 엽니다(좌표를 확인하지 않아 좌표 링크를 만들지 않았습니다).') + ' 티맵·카카오내비는 앱이 설치되어 있어야 열리고, 출발지·도착지는 앱에서 지정하세요. 운전 검색어: ' + esc(C.driveSearchText(it.name, it.address || '')) + '</p>';
     return html;
   }
 
