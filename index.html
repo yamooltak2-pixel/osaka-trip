@@ -4102,7 +4102,15 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
           var marker = p && markers[p.id];
           if (!marker) return;
           if (!map.hasLayer(marker)) marker.addTo(map);
-          marker.openPopup();
+          /* 지도를 다 이동한 뒤에 팝업을 열어야 팝업이 지도 밖으로 잘리지 않습니다. */
+          var popupOpened = false;
+          function openFocusedPopup() {
+            if (popupOpened) return;
+            popupOpened = true;
+            marker.openPopup();
+          }
+          map.once('moveend', openFocusedPopup);
+          window.setTimeout(openFocusedPopup, 900);
           map.flyTo([p.lat, p.lng], 16, { duration: 0.6 });
           if (host.scrollIntoView) host.scrollIntoView({ block: 'center', behavior: 'smooth' });
         });
