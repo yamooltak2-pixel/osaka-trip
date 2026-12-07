@@ -3859,22 +3859,22 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
       gmap: 'https://maps.google.com/?q=34.6736049,135.5042811' },
     /* 숙소(호텔 몬토레 라 스루 오사카) 도보권 교바시 가성비 쇼핑 4곳 (2026-12-07 추가) — 일정과는 별개로 지도에서만 보여 줍니다. */
     { id: 'daikoku', cat: 'shop', pin: 'shop', emoji: '💊', short: '다이코쿠', name: '다이코쿠 드럭 교바시점 (Daikoku Drug Kyobashi)',
-      role: '숙소·교바시역 도보권 · 박리다매 로컬 드럭스토어 · 동전파스·화장품·생활용품 가성비 · 09:05~21:50 (주말 20:50) · 세전 5,000엔 이상 공항 리펀드',
+      role: '숙소·교바시역 도보권 · 박리다매 드럭스토어 · 동전파스·화장품·생활용품 · 09:05~21:50 (주말 20:50) · 세전 5,000엔 이상 공항 리펀드',
       addr: '〒534-0024 Osaka, Miyakojima Ward, Higashinodamachi, 2-chōme-3-19 Mfk.Bldg. B1F',
       lat: 34.6973139, lng: 135.5318274,
       gmap: 'https://maps.google.com/?cid=2571398775530934688' },
     { id: 'life', cat: 'shop', pin: 'shop', emoji: '🛒', short: '라이프', name: '라이프 교바시점 (Life Kyobashi)',
-      role: '숙소 도보권 가모 · 1층 대형 마트(과자·라면·소스 저렴) · 3층 세리아(Seria)·니시마쓰야(유아·아동) · 09:30~24:00',
+      role: '숙소 도보권 가모 · 1층 대형 마트(과자·라면·소스 저렴) · 3층 세리아·니시마쓰야 · 09:30~24:00',
       addr: '1-chōme-9-10 Gamou, Joto Ward, Osaka, 536-0016',
       lat: 34.699302, lng: 135.5370828,
       gmap: 'https://maps.google.com/?cid=4528795227979658046' },
     { id: 'keihanmall', cat: 'shop', pin: 'shop', emoji: '🏬', short: '게이한몰', name: '게이한몰 교바시 (KEIHAN MALL)',
-      role: '교바시역 직결 쇼핑몰 · 무인양품(MUJI)·다이소·식품관을 한 번에 · 10:30~20:30',
+      role: '교바시역 직결 쇼핑몰 · 무인양품·다이소·식품관 한 번에 · 10:30~20:30',
       addr: '2-chōme-1-38 Higashinodamachi, Miyakojima Ward, Osaka, 534-0024',
       lat: 34.6970215, lng: 135.5322149,
       gmap: 'https://maps.google.com/?cid=6120417760190894326' },
     { id: 'donki', cat: 'shop', pin: 'shop', emoji: '🐧', short: '돈키호테', name: '돈키호테 교바시점 (Don Quijote Kyōbashi)',
-      role: '숙소·교바시역 도보권 · 새벽 3시까지(09:00~03:00) · 도톤보리보다 한산 · 카톡/LIVE JAPAN 5~7% 할인쿠폰 + 공항 리펀드(세전 5,000엔 이상)',
+      role: '숙소·교바시역 도보권 · 09:00~03:00(새벽 3시까지) · 도톤보리보다 한산 · 카톡/LIVE JAPAN 5~7% 쿠폰 + 세전 5,000엔 이상 리펀드',
       addr: '3-chōme-12-1 Higashinodamachi, Miyakojima Ward, Osaka, 534-0024',
       lat: 34.698843, lng: 135.5346345,
       gmap: 'https://maps.google.com/?cid=7094850107362631280' }
@@ -4036,7 +4036,7 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
         marker.bindPopup('<div><b>' + p.emoji + ' ' + esc(p.name) + '</b>' +
           '<div class="small muted" style="margin:4px 0 8px">' + esc(p.role) + '</div>' +
           '<a class="btn btn-sm" href="' + p.gmap + '" target="_blank" rel="noopener">Google 지도에서 열기</a></div>',
-          { maxWidth: 240 });
+          { maxWidth: 240, maxHeight: 150 });
         markers[p.id] = marker;
       });
 
